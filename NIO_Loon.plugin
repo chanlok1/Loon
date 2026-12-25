@@ -1,10 +1,13 @@
 #!name=蔚来签到与惊喜商城（Loon）
-#!desc=蔚来每日签到、惊喜商城浏览任务。凭据捕获与定时任务分别控制；捕获成功后可关闭捕获规则。
+#!desc=蔚来每日签到、惊喜商城浏览任务。首次使用开启「凭据获取开关」，捕获成功后关闭，避免打开蔚来 App 时重复捕获。
 #!author=Converted from QX script by ChatGPT
 
+[Argument]
+capture_enabled = switch,true,false,tag=凭据获取开关,desc=首次获取凭据时开启；获取成功后关闭。关闭后不再捕获请求头。
+
 [Script]
-http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config\? script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/NIO_Loon.js,tag=蔚来凭据捕获-配置请求,timeout=10,enable=true
-http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/NIO_Loon.js,tag=蔚来凭据捕获-签到请求,timeout=10,enable=true
+http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config\? script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/NIO_Loon.js,tag=蔚来凭据捕获-配置请求,timeout=10,enable={capture_enabled}
+http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/NIO_Loon.js,tag=蔚来凭据捕获-签到请求,timeout=10,enable={capture_enabled}
 cron "40 8 * * *" script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/NIO_Loon.js,tag=蔚来每日签到与惊喜商城,timeout=300,enable=true
 
 [MITM]
