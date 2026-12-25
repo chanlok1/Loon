@@ -1,0 +1,11 @@
+#!name=蔚来签到与惊喜商城（Loon）
+#!desc=蔚来每日签到、惊喜商城浏览任务。凭据捕获与定时任务分别控制；捕获成功后可关闭捕获规则。
+#!author=Converted from QX script by ChatGPT
+
+[Script]
+http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config\? script-path=NIO_Loon.js,tag=蔚来凭据捕获-配置请求,timeout=10,enable=true
+http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=NIO_Loon.js,tag=蔚来凭据捕获-签到请求,timeout=10,enable=true
+cron "40 8 * * *" script-path=NIO_Loon.js,tag=蔚来每日签到与惊喜商城,timeout=300,enable=true
+
+[MITM]
+hostname = app.nio.com, gateway-front-external.nio.com
