@@ -1,0 +1,15 @@
+#!name=中国移动签到（Loon）
+#!desc=中国移动签到有礼自动签到与可领奖励领取。首次需打开中国移动 App「我的 → 签到有礼」页面一次以捕获登录凭据。
+#!author=Converted from QX script by ChatGPT; original author TG@ZenMoFiShi
+
+[Script]
+http-request ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动签到凭据捕获-请求头,timeout=10
+http-response ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动签到凭据捕获-活动响应,timeout=10,requires-body=true
+http-request ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动凭据捕获-登录请求,timeout=10,requires-body=true
+http-response ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动凭据捕获-登录响应,timeout=10,requires-body=true
+http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动凭据捕获-自动登录请求,timeout=10,requires-body=true
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动凭据捕获-自动登录响应,timeout=10,requires-body=true
+cron "5 8 * * *" script-path=https://raw.githubusercontent.com/chanlok1/Loon/main/CMCC_Sign_Loon.js,tag=中国移动每日签到与领奖,timeout=300,enable=true
+
+[MITM]
+hostname = wx.10086.cn, client.app.coc.10086.cn
